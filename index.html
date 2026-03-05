@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftGloss &mdash; Detailing Auto Profesional</title>
+<meta name="description" content="Servicii profesionale de polisare și detailing auto la domiciliu în Chișinău. Disponibil Sâmbătă și Duminică.">
+<meta property="og:title" content="CraftGloss — Detailing Auto Profesional">
+<meta property="og:description" content="Polisare, restaurare faruri și protecție ceramică la tine acasă. Chișinău.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080808">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progressBar"></div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOAST CONTAINER -->
+<div id="toastContainer"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">CRAFT<span>GLOSS</span></div>
+  <div class="loader-line"><div class="loader-line-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#acasa" class="nav-logo">CRAFT<span>GLOSS</span></a>
+
+  <div class="nav-center">
+    <a href="#servicii" data-i18n="nav.services">Servicii</a>
+    <a href="#galerie"  data-i18n="nav.gallery">Galerie</a>
+    <a href="#despre"   data-i18n="nav.about">Despre</a>
+    <a href="#contact"  data-i18n="nav.contact">Contact</a>
+    <a href="#rezervare" class="nav-cta" data-i18n="nav.cta">Rezervă acum</a>
+  </div>
+
+  <div class="nav-right">
+    <!-- LANG SWITCHER -->
+    <div class="lang-sw">
+      <button class="lang-btn active" data-lang="ro">RO</button>
+      <button class="lang-btn" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+    <!-- THEME TOGGLE desktop -->
+    <button class="theme-btn" id="themeBtnDesk" aria-label="Tema">
+      <span class="theme-icon ti-moon">&#127769;</span>
+      <span class="theme-icon ti-sun">&#9728;</span>
+    </button>
+    <!-- MOBILE -->
+    <button class="mob-btn" id="mobMenuBtn">&#9776;</button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mob-lang-sw">
+    <button class="lang-btn active" data-lang="ro">RO</button>
+    <button class="lang-btn" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="theme-btn" id="themeBtnMob" aria-label="Tema" style="margin-left:auto">
+      <span class="theme-icon ti-moon">&#127769;</span>
+      <span class="theme-icon ti-sun">&#9728;</span>
+    </button>
+  </div>
+  <a href="#servicii" onclick="closeMob()" data-i18n="nav.services">Servicii</a>
+  <a href="#galerie"  onclick="closeMob()" data-i18n="nav.gallery">Galerie</a>
+  <a href="#despre"   onclick="closeMob()" data-i18n="nav.about">Despre</a>
+  <a href="#contact"  onclick="closeMob()" data-i18n="nav.contact">Contact</a>
+  <a href="#rezervare" onclick="closeMob()" class="mob-cta" data-i18n="mob.cta">Rezervă acum &#8594;</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="acasa">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="hero-content">
+    <div class="hero-badge" data-i18n="hero.badge">Disponibil Sâmbătă &amp; Duminică</div>
+    <h1>
+      <span class="l1" data-i18n="hero.l1">Mașina</span>
+      <span class="l2" data-i18n="hero.l2">Ta Merită</span>
+      <span class="l3" data-i18n="hero.l3">Perfecțiunea</span>
+    </h1>
+    <p class="hero-desc" data-i18n-html="hero.desc">
+      Servicii profesionale de <strong>polisare și detailing auto</strong> la tine acasă.
+      Eliminăm zgârieturile, restaurăm farurile și protejăm vopseaua cu rezultate de service premium.
+    </p>
+    <div class="hero-actions">
+      <a href="#rezervare" class="btn-primary" data-i18n="hero.btn1">Rezervă o zi</a>
+      <a href="#servicii"  class="btn-outline" data-i18n="hero.btn2">Vezi serviciile</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num"><span class="cnt" data-to="100">0</span><span>%</span></div>
+      <div class="stat-label" data-i18n="hero.stat1">Satisfacție garantată</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="cnt" data-to="2">0</span><span>+</span></div>
+      <div class="stat-label" data-i18n="hero.stat2">Ani experiență</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num"><span class="cnt" data-to="50">0</span><span>+</span></div>
+      <div class="stat-label" data-i18n="hero.stat3">Mașini tratate</div>
+    </div>
+  </div>
+
+  <div class="scroll-cue" data-i18n="hero.scroll">Scroll</div>
+</section>
+
+<!-- SERVICII -->
+<section id="servicii">
+  <div class="section-label rv" data-i18n="sec.svc.label">Ce oferim</div>
+  <div class="section-title rv d1" data-i18n="sec.svc.title">Serviciile Noastre</div>
+  <p class="section-sub rv d2" data-i18n="sec.svc.sub">Fiecare mașină primește atenția pe care o merită, indiferent de starea vopselei.</p>
+
+  <div class="services-grid">
+    <div class="service-card rv d1" onmousemove="tilt(event,this)" onmouseleave="untilt(this)">
+      <div class="service-num">01</div>
+      <span class="service-icon">&#10024;</span>
+      <div class="service-name" data-i18n="s1.name">Polish O Etapă</div>
+      <p class="service-desc" data-i18n="s1.desc">Ideal pentru mașini cu vopsea în stare bună. Elimină micro-zgârieturile de la spălat și redă luciul original.</p>
+      <div class="service-meta">
+        <div><div class="service-price">500 <small>MDL</small></div></div>
+        <div class="service-duration">&#9201; <span data-i18n="s1.dur">3-4 ore</span></div>
+      </div>
+      <button class="svc-quick-btn" onclick="quickBook('polish1')" data-i18n="svc.book">Rezervă</button>
+    </div>
+
+    <div class="service-card rv d2" onmousemove="tilt(event,this)" onmouseleave="untilt(this)">
+      <div class="service-num">02</div>
+      <span class="service-icon">&#128293;</span>
+      <div class="service-name" data-i18n="s2.name">Polish 2 Etape</div>
+      <p class="service-desc" data-i18n="s2.desc">Corecție completă a vopselei. Elimină zgârieturile fine, urmele de vârtej și oxidarea ușoară. Finisaj oglindă.</p>
+      <div class="service-meta">
+        <div><div class="service-price">800 <small>MDL</small></div></div>
+        <div class="service-duration">&#9201; <span data-i18n="s2.dur">5-6 ore</span></div>
+      </div>
+      <button class="svc-quick-btn" onclick="quickBook('polish2')" data-i18n="svc.book">Rezervă</button>
+    </div>
+
+    <div class="service-card rv d3" onmousemove="tilt(event,this)" onmouseleave="untilt(this)">
+      <div class="service-num">03</div>
+      <span class="service-icon">&#128161;</span>
+      <div class="service-name" data-i18n="s3.name">Restaurare Faruri</div>
+      <p class="service-desc" data-i18n="s3.desc">Faruri îngălbenite sau opace restaurate la claritate originală. Protecție UV inclusă pentru durabilitate 1-2 ani.</p>
+      <div class="service-meta">
+        <div><div class="service-price">200 <small>MDL</small></div></div>
+        <div class="service-duration">&#9201; <span data-i18n="s3.dur">1-2 ore</span></div>
+      </div>
+      <button class="svc-quick-btn" onclick="quickBook('faruri')" data-i18n="svc.book">Rezervă</button>
+    </div>
+
+    <div class="service-card rv d4" onmousemove="tilt(event,this)" onmouseleave="untilt(this)">
+      <div class="service-num">04</div>
+      <span class="service-icon">&#128737;</span>
+      <div class="service-name" data-i18n="s4.name">Protecție Ceramică</div>
+      <p class="service-desc" data-i18n="s4.desc">Strat ceramic profesional care protejează vopseaua până la 2 ani. Efect hidrofob extrem, murdăria nu mai aderă.</p>
+      <div class="service-meta">
+        <div><div class="service-price">1200 <small>MDL</small></div></div>
+        <div class="service-duration">&#9201; <span data-i18n="s4.dur">1 zi</span></div>
+      </div>
+      <button class="svc-quick-btn" onclick="quickBook('ceramic')" data-i18n="svc.book">Rezervă</button>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="section-label rv" data-i18n="sec.gal.label">Rezultate reale</div>
+  <div class="section-title rv d1" data-i18n-html="sec.gal.title">Înainte &amp; <span class="shimmer">După</span></div>
+  <p class="section-sub rv d2" data-i18n="sec.gal.sub">Adaugă pozele tale reale cu lucrări realizate pentru maximum de impact.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item rv d1"><div class="gallery-tag" data-i18n="gal.t1">Înainte / După</div><div class="gallery-ph"><div class="gi">&#128247;</div><div data-i18n="gal.add">Adaugă poza ta</div></div></div>
+    <div class="gallery-item rv d2"><div class="gallery-tag" data-i18n="gal.t2">Polish 2 etape</div><div class="gallery-ph"><div class="gi">&#128247;</div><div data-i18n="gal.add">Adaugă poza ta</div></div></div>
+    <div class="gallery-item rv d3"><div class="gallery-tag" data-i18n="gal.t3">Restaurare faruri</div><div class="gallery-ph"><div class="gi">&#128247;</div><div data-i18n="gal.add">Adaugă poza ta</div></div></div>
+    <div class="gallery-item rv d1"><div class="gallery-tag" data-i18n="gal.t4">Înainte / După</div><div class="gallery-ph"><div class="gi">&#128247;</div><div data-i18n="gal.add">Adaugă poza ta</div></div></div>
+    <div class="gallery-item rv d2"><div class="gallery-tag" data-i18n="gal.t5">Protecție ceramică</div><div class="gallery-ph"><div class="gi">&#128247;</div><div data-i18n="gal.add">Adaugă poza ta</div></div></div>
+    <div class="gallery-item rv d3"><div class="gallery-tag" data-i18n="gal.t6">Polish 1 etapă</div><div class="gallery-ph"><div class="gi">&#128247;</div><div data-i18n="gal.add">Adaugă poza ta</div></div></div>
+  </div>
+</section>
+
+<!-- REZERVARE -->
+<section id="rezervare">
+  <div class="section-label rv" data-i18n="sec.book.label">Programare</div>
+  <div class="section-title rv d1" data-i18n="sec.book.title">Rezervă O Zi</div>
+  <p class="section-sub rv d2" data-i18n="sec.book.sub">Alege o zi disponibilă din calendar și completează datele. Confirmare în maxim 2 ore.</p>
+
+  <div class="booking-layout">
+    <div class="rv-l">
+      <div class="calendar-wrapper">
+        <div class="calendar-header">
+          <div class="cal-month" id="calMonth">&mdash;</div>
+          <div class="cal-nav">
+            <button class="cal-btn" onclick="changeMonth(-1)">&#8249;</button>
+            <button class="cal-btn" onclick="changeMonth(1)">&#8250;</button>
+          </div>
+        </div>
+        <div class="calendar-grid">
+          <div class="cal-days-header" id="calDaysHeader">
+            <div class="cal-day-name">Lu</div>
+            <div class="cal-day-name">Ma</div>
+            <div class="cal-day-name">Mi</div>
+            <div class="cal-day-name">Jo</div>
+            <div class="cal-day-name">Vi</div>
+            <div class="cal-day-name we">Sâ</div>
+            <div class="cal-day-name we">Du</div>
+          </div>
+          <div class="cal-cells" id="calCells"></div>
+        </div>
+        <div class="cal-legend">
+          <div class="legend-item"><div class="legend-dot dot-av"></div> <span data-i18n="legend.av">Disponibil</span></div>
+          <div class="legend-item"><div class="legend-dot dot-full"></div> <span data-i18n="legend.full">Ocupat</span></div>
+          <div class="legend-item"><div class="legend-dot dot-na"></div> <span data-i18n="legend.na">Indisponibil</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-form rv-r">
+      <div class="sel-date-box">
+        <div class="date-icon">&#128197;</div>
+        <div>
+          <div class="date-label" data-i18n="cal.date.label">Data selectată</div>
+          <div class="date-value empty" id="selectedDateDisplay" data-i18n="cal.date.empty">Selectează o zi verde din calendar</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" data-i18n="form.name">Nume complet *</label>
+          <input type="text" class="form-input" id="fname" data-i18n-ph="ph.name" placeholder="Ion Popescu">
+          <div class="form-err" id="err-fname"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" data-i18n="form.phone">Telefon *</label>
+          <input type="tel" class="form-input" id="fphone" data-i18n-ph="ph.phone" placeholder="+373 78 343 823">
+          <div class="form-err" id="err-fphone"></div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="form.car">Model mașină *</label>
+        <input type="text" class="form-input" id="fcar" data-i18n-ph="ph.car" placeholder="ex: Volkswagen Golf 2018">
+        <div class="form-err" id="err-fcar"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="form.service">Serviciu dorit *</label>
+        <select class="form-select" id="fservice">
+          <option value="" data-i18n="opt.placeholder">Alege serviciul...</option>
+          <option value="polish1" data-i18n="opt.s1">Polish O Etapă &mdash; 500 MDL</option>
+          <option value="polish2" data-i18n="opt.s2">Polish 2 Etape &mdash; 800 MDL</option>
+          <option value="faruri"  data-i18n="opt.s3">Restaurare Faruri &mdash; 200 MDL</option>
+          <option value="ceramic" data-i18n="opt.s4">Protecție Ceramică &mdash; 1200 MDL</option>
+        </select>
+        <div class="form-err" id="err-fservice"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-i18n="form.notes">Observații (opțional)</label>
+        <textarea class="form-textarea" id="fnotes" data-i18n-ph="ph.notes" placeholder="Descrie starea vopselei, zone cu probleme..." maxlength="300"></textarea>
+        <div class="char-counter"><span id="charCount">0</span>/300</div>
+      </div>
+
+      <button class="btn-submit" id="submitBtn" onclick="submitBooking()">
+        <span data-i18n="form.submit">Trimite Rezervarea &#8594;</span>
+      </button>
+
+      <div class="success-msg" id="successMsg">
+        <div class="si">&#9989;</div>
+        <h3 data-i18n="success.title">Rezervare Trimisă!</h3>
+        <p data-i18n="success.desc">Te voi contacta în maxim 2 ore pe numărul furnizat pentru confirmare. Mulțumesc!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESPRE -->
+<section id="despre">
+  <div class="about-layout">
+    <div class="about-visual rv-l">
+      <div class="about-ph">&#129489;&#8205;&#128295;</div>
+    </div>
+    <div class="rv-r">
+      <div class="section-label" data-i18n="sec.about.label">Cine sunt</div>
+      <div class="section-title" style="margin-bottom:24px">
+        <span data-i18n="sec.about.title1">Pasionat de</span><br>
+        <span class="shimmer" data-i18n="sec.about.title2">Detailing Auto</span>
+      </div>
+      <p class="about-intro" data-i18n-html="about.intro">
+        Sunt <strong>pasionat de mașini</strong> și de perfecțiunea pe care o poate aduce un detailing bine făcut.
+        Lucrez în fiecare weekend cu <strong>echipament profesional</strong> și produse de calitate pentru
+        a reda mașinii tale strălucirea originală.
+      </p>
+      <div class="about-features">
+        <div class="about-feat rv d1">
+          <div class="feat-icon">&#128295;</div>
+          <div class="feat-text">
+            <h4 data-i18n="feat.1.title">Echipament Profesional</h4>
+            <p data-i18n="feat.1.desc">Mașini DA orbitale, paste de corecție și produse de protecție de ultimă generație.</p>
+          </div>
+        </div>
+        <div class="about-feat rv d2">
+          <div class="feat-icon">&#9201;</div>
+          <div class="feat-text">
+            <h4 data-i18n="feat.2.title">Timp &amp; Atenție</h4>
+            <p data-i18n="feat.2.desc">O singură mașină pe zi &mdash; fiecare client primește atenție completă, fără grabă.</p>
+          </div>
+        </div>
+        <div class="about-feat rv d3">
+          <div class="feat-icon">&#128176;</div>
+          <div class="feat-text">
+            <h4 data-i18n="feat.3.title">Preț Corect</h4>
+            <p data-i18n="feat.3.desc">Calitate de service la prețuri accesibile. Fără costuri ascunse.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label rv" data-i18n="sec.cont.label">Găsește-ne</div>
+  <div class="section-title rv d1" data-i18n="sec.cont.title">Contact &amp; Program</div>
+  <div class="contact-layout">
+    <div class="rv-l">
+      <div class="contact-item">
+        <div class="contact-ico">&#128222;</div>
+        <div>
+          <div class="contact-lbl" data-i18n="cont.phone.label">Telefon / WhatsApp</div>
+          <div class="contact-val"><a href="tel:+37378343823">+373 78 343 823</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">&#9993;</div>
+        <div>
+          <div class="contact-lbl" data-i18n="cont.email.label">Email / Gmail</div>
+          <div class="contact-val"><a href="mailto:scutelnicv6@gmail.com">scutelnicv6@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">&#128205;</div>
+        <div>
+          <div class="contact-lbl" data-i18n="cont.loc.label">Locație</div>
+          <div class="contact-val" data-i18n="cont.loc.val">Chișinău, Moldova</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-ico">&#128248;</div>
+        <div>
+          <div class="contact-lbl" data-i18n="cont.ig.label">Instagram</div>
+          <div class="contact-val"><a href="#">@craftgloss.md</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="schedule-grid">
+        <div class="schedule-row">
+          <span class="schedule-day" data-i18n="sch.weekdays">Luni &mdash; Vineri</span>
+          <span class="schedule-closed" data-i18n="sch.na">Indisponibil</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-day" data-i18n="sch.sat">Sâmbătă</span>
+          <span class="schedule-hours">09:00 &mdash; 18:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-day" data-i18n="sch.sun">Duminică</span>
+          <span class="schedule-hours">09:00 &mdash; 18:00</span>
+        </div>
+        <div class="schedule-row" style="background:rgba(34,197,94,0.04)">
+          <span class="schedule-day" style="color:var(--green)" data-i18n="sch.vac">Vacanță / Concediu</span>
+          <span class="schedule-hours" data-i18n="sch.hours">La cerere</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CRAFT<span>GLOSS</span></div>
+  <div class="footer-copy" data-i18n="footer.copy">&copy; 2025 CraftGloss &mdash; Detailing Auto Profesional în Chișinău</div>
+  <div class="footer-links">
+    <a href="#acasa"    data-i18n="footer.home">Acasă</a>
+    <a href="#servicii" data-i18n="footer.services">Servicii</a>
+    <a href="#rezervare" data-i18n="footer.booking">Rezervare</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP FAB -->
+<a href="https://wa.me/37378343823" class="whatsapp-fab" target="_blank" rel="noopener" id="waBtn" title="WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white" width="26" height="26">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Sus">&#8679;</button>
+
+<!-- ADMIN FAB -->
+<div class="admin-toggle">
+  <button class="admin-fab" onclick="openAdmin()" title="Panou Admin">&#9881;</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-panel">
+    <div class="admin-head">
+      <h2>&#128295; Panou Admin</h2>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="admin-export-btn" onclick="exportCSV()" title="Export CSV">&#128190; CSV</button>
+        <button class="close-btn" onclick="closeAdmin()">&#10005;</button>
+      </div>
+    </div>
+
+    <div id="adminLogin" class="admin-login">
+      <p>Introdu parola pentru acces admin</p>
+      <div style="display:flex;gap:12px;max-width:300px;margin:0 auto">
+        <input type="password" class="form-input" id="adminPass" placeholder="Parolă..." onkeydown="if(event.key==='Enter')checkAdmin()">
+        <button class="btn-primary" onclick="checkAdmin()" style="white-space:nowrap;padding:14px 20px">Intră</button>
+      </div>
+      <p id="loginError" style="color:var(--red);margin-top:12px;font-size:13px;display:none">Parolă incorectă</p>
+    </div>
+
+    <div id="adminContent" style="display:none">
+      <div class="admin-body">
+        <div class="admin-section">
+          <div class="admin-sec-title">&#128197; Sloturi per zi</div>
+          <div class="slots-control">
+            <label>Câte mașini poți primi pe zi (weekend)</label>
+            <button class="slots-btn" onclick="changeSlots(-1)">&#8722;</button>
+            <div class="slots-num" id="slotsNum">1</div>
+            <button class="slots-btn" onclick="changeSlots(1)">+</button>
+          </div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-sec-title">&#128683; Blochează zile</div>
+          <div class="block-controls">
+            <input type="date" class="block-input" id="blockDateInput">
+            <button class="btn-block" onclick="blockDay()">Blochează ziua</button>
+          </div>
+          <div class="blocked-list" id="blockedList"></div>
+        </div>
+        <div class="admin-section">
+          <div class="admin-sec-title">
+            &#128203; Rezervări primite
+            <span class="admin-badge" id="bookingBadge"></span>
+          </div>
+          <div class="bookings-list" id="bookingsList">
+            <div class="no-bookings">Nu există rezervări încă.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
